@@ -57,5 +57,4 @@ Antes de la sustentación, repite en tu equipo la prueba de reiniciar la aplicac
 
 ## Antes de entregar
 
-Personaliza el nombre del repositorio GitHub con tu paralelo y apellido, crea el repositorio y agrega su enlace al entregar. Todavía no hay un repositorio remoto configurado en esta carpeta. Revisa el archivo `REGISTRO_IA.md` y anota qué aprendiste, qué modificaste y cómo verificaste cada parte.
-
+Repositorio GitHub de AD02: [WEB-3AM-B1-AD02-Mantenimiento-ManguiaLlumiquingaErickMateo](https://github.com/Mateo1234-coder/WEB-3AM-B1-AD02-Mantenimiento-ManguiaLlumiquingaErickMateo). Revisa `REGISTRO_IA.md` y agrega qué aprendiste y cómo explicarías las capas del proyecto durante la sustentación.

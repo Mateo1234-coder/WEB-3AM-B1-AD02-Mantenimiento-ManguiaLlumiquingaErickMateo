@@ -1,0 +1,123 @@
+@model List<AD02Mantenimientos.Models.Mantenimiento>
+@{
+    ViewData["Title"] = "Mantenimientos";
+    var pendientes = Model.Count(x => x.Estado == "Pendiente");
+    var enProceso = Model.Count(x => x.Estado == "En proceso");
+    var finalizados = Model.Count(x => x.Estado == "Finalizado");
+}
+
+<section id="inicio" class="taller-hero">
+    <div class="container py-5">
+        <div class="row align-items-center min-vh-50">
+            <div class="col-lg-8 py-4">
+                <p class="text-warning text-uppercase fw-bold">Taller · Diagnóstico · Confianza</p>
+                <h1 class="display-3 fw-bold text-white">Tu próximo viaje empieza con un auto bien cuidado.</h1>
+                <p class="lead text-white my-4">Agenda el mantenimiento de tu vehículo y consulta el avance de cada solicitud.</p>
+                <a asp-action="Crear" class="btn btn-warning btn-lg fw-bold">Registrar mantenimiento</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="nosotros" class="about-section py-5">
+    <div class="container">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-7">
+                <p class="eyebrow">Conócenos</p>
+                <h2 class="fw-bold">Cuidado automotriz con atención cercana</h2>
+                <p>Somos un taller comprometido con el mantenimiento preventivo y correctivo de vehículos. Te explicamos el servicio solicitado y te permitimos consultar su estado desde esta plataforma.</p>
+            </div>
+            <div class="col-lg-5">
+                <div class="commitment-card p-4 rounded-4 bg-light">
+                    <h3 class="h5 fw-bold">Nuestro compromiso</h3>
+                    <ul class="mb-0">
+                        <li>Atención organizada y personalizada.</li>
+                        <li>Seguimiento de cada solicitud.</li>
+                        <li>Servicios orientados al cuidado del vehículo.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="servicios" class="services-strip py-5">
+    <div class="container">
+        <div class="text-center mb-4">
+            <p class="eyebrow">Lo que hacemos</p>
+            <h2 class="fw-bold">Nuestros servicios</h2>
+            <p>Elige el servicio que necesita tu vehículo.</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-4"><article class="card service-card h-100"><div class="card-body"><img class="service-photo" src="https://images.squarespace-cdn.com/content/v1/66cf56b09e9f0b067cd80a96/19802a7c-9c86-4372-ada0-7a989149ba55/Untitled-1%2Bcopy.jpg?format=1500w" data-fallback="/images/aceite.svg" alt="Mecánico realizando cambio de aceite" loading="lazy"><h3 class="h5 fw-bold">Cambio de aceite</h3><p class="mb-0">Revisión y cambio de aceite y filtros según las necesidades del vehículo.</p></div></article></div>
+            <div class="col-md-6 col-lg-4"><article class="card service-card h-100"><div class="card-body"><img class="service-photo" src="https://static.wixstatic.com/media/11062b_57ba832f5a76408791eebce94221efbd~mv2.jpg/v1/fill/w_900%2Ch_600%2Cal_c%2Cq_85%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/11062b_57ba832f5a76408791eebce94221efbd~mv2.jpg" data-fallback="/images/frenos.svg" alt="Mecánico inspeccionando el sistema de frenos" loading="lazy"><h3 class="h5 fw-bold">Revisión de frenos</h3><p class="mb-0">Inspección del sistema de frenos para revisar su estado y funcionamiento.</p></div></article></div>
+            <div class="col-md-6 col-lg-4"><article class="card service-card h-100"><div class="card-body"><img class="service-photo" src="https://static.wixstatic.com/media/11062b_a9c4f4f1e3c64af083c01811a62930e7~mv2.jpg/v1/fill/w_640%2Ch_462%2Cal_c%2Cq_80%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/11062b_a9c4f4f1e3c64af083c01811a62930e7~mv2.jpg" data-fallback="/images/diagnostico.svg" alt="Mecánico conectando un computador para revisar el motor" loading="lazy"><h3 class="h5 fw-bold">Diagnóstico general</h3><p class="mb-0">Evaluación general para identificar necesidades de mantenimiento.</p></div></article></div>
+            <div class="col-md-6 col-lg-4"><article class="card service-card h-100"><div class="card-body"><img class="service-photo" src="https://static.wixstatic.com/media/c86304_08b82cbb1c344165b48b1f7dda77c9d1~mv2.jpg/v1/fill/w_1920%2Ch_1281%2Cal_c%2Cq_90%2Cusm_0.66_1.00_0.01%2Cenc_avif%2Cquality_auto/c86304_08b82cbb1c344165b48b1f7dda77c9d1~mv2.jpg" data-fallback="/images/alineacion.svg" alt="Servicio de ruedas y frenos en taller automotriz" loading="lazy"><h3 class="h5 fw-bold">Alineación y balanceo</h3><p class="mb-0">Revisión de ruedas y dirección para una conducción más estable.</p></div></article></div>
+            <div class="col-md-6 col-lg-4"><article class="card service-card h-100"><div class="card-body"><img class="service-photo" src="https://lirp.cdn-website.com/4d7e77fb/dms3rep/multi/opt/auto%2Brepair%2Bmartinsville%2Bva-1920w.jpg" data-fallback="/images/electrico.svg" alt="Técnico revisando el sistema eléctrico de un automóvil" loading="lazy"><h3 class="h5 fw-bold">Revisión eléctrica</h3><p class="mb-0">Comprobación de batería, luces y componentes eléctricos básicos.</p></div></article></div>
+            <div class="col-md-6 col-lg-4"><article class="card service-card h-100"><div class="card-body"><img class="service-photo" src="https://static.arabwheels.ae/2026/06/02141511/ChatGPTImageJun2202602_11_37P-2.jpeg" data-fallback="/images/aire.svg" alt="Técnico comprobando el sistema de aire acondicionado" loading="lazy"><h3 class="h5 fw-bold">Aire acondicionado</h3><p class="mb-0">Inspección y mantenimiento del sistema de climatización.</p></div></article></div>
+        </div>
+    </div>
+</section>
+
+<section id="mantenimientos" class="container py-5">
+    <div class="section-heading d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3">
+        <div>
+            <p class="eyebrow">Panel del taller</p>
+            <h2 class="fw-bold mb-1">Solicitudes de mantenimiento</h2>
+            <p class="text-muted mb-0">Consulta el servicio, la fecha y el estado de cada vehículo.</p>
+        </div>
+        <a asp-action="Crear" class="btn btn-brand">Nueva solicitud <span aria-hidden="true">＋</span></a>
+    </div>
+
+    @if (ViewBag.Mensaje != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            @ViewBag.Mensaje
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+        </div>
+    }
+
+    <div class="row g-3 mb-4">
+        <div class="col-sm-4"><div class="summary-card"><span class="summary-label">Pendientes</span><strong>@pendientes</strong></div></div>
+        <div class="col-sm-4"><div class="summary-card"><span class="summary-label">En proceso</span><strong>@enProceso</strong></div></div>
+        <div class="col-sm-4"><div class="summary-card"><span class="summary-label">Finalizados</span><strong>@finalizados</strong></div></div>
+    </div>
+
+    <div class="maintenance-panel">
+        <div class="table-responsive">
+            <table class="table maintenance-table align-middle mb-0">
+                <thead><tr><th>Vehículo</th><th>Servicio</th><th>Fecha y hora</th><th>Kilometraje</th><th>Estado</th><th>Observaciones</th><th class="text-end">Acciones</th></tr></thead>
+                <tbody>
+                @if (Model.Count == 0)
+                {
+                    <tr><td colspan="7"><div class="empty-state"><h3>Aún no hay solicitudes</h3><p>Registra el primer mantenimiento para verlo en este listado.</p><a asp-action="Crear" class="btn btn-brand">Crear solicitud</a></div></td></tr>
+                }
+                @foreach (var item in Model)
+                {
+                    var estadoClase = item.Estado switch
+                    {
+                        "Pendiente" => "status-pending",
+                        "En proceso" => "status-progress",
+                        "Finalizado" => "status-done",
+                        _ => "status-pending"
+                    };
+                    <tr>
+                        <td><span class="plate-tag">@item.Placa</span></td>
+                        <td class="fw-semibold">@item.TipoMantenimiento</td>
+                        <td>@item.Fecha.ToString("dd/MM/yyyy")<small class="d-block text-muted">@item.Hora?.ToString("hh\\:mm")</small></td>
+                        <td>@item.Kilometraje.ToString("N0") km</td>
+                        <td><span class="status-pill @estadoClase">@item.Estado</span></td>
+                        <td class="notes-cell">@(string.IsNullOrWhiteSpace(item.Observaciones) ? "Sin observaciones" : item.Observaciones)</td>
+                        <td class="text-end text-nowrap">
+                            <a asp-action="Editar" asp-route-id="@item.Id" class="btn btn-sm btn-outline-brand">Editar</a>
+                            <form asp-action="Eliminar" asp-route-id="@item.Id" method="post" class="d-inline" onsubmit="return confirm('¿Eliminar este mantenimiento?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>

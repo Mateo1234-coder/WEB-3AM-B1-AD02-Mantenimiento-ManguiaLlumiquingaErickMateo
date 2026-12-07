@@ -1,0 +1,80 @@
+:root{--brand-red:#c62828;--brand-dark:#15191e;--brand-gold:#ffc107}html{scroll-behavior:smooth;scroll-padding-top:76px}body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#252a30}.hero{background:linear-gradient(90deg,rgba(12,16,21,.93),rgba(12,16,21,.62)),url("https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1800&q=85") center/cover no-repeat;min-height:480px}.min-vh-50{min-height:440px}.eyebrow{text-transform:uppercase;letter-spacing:.12em;font-weight:800;color:var(--brand-red);font-size:.8rem;margin-bottom:.45rem}.service-card{border:0;border-radius:1rem;box-shadow:0 5px 18px #17202a12;transition:transform .2s,box-shadow .2s}.service-card:hover{transform:translateY(-4px);box-shadow:0 12px 25px #17202a20}.service-icon{font-size:2rem;margin-bottom:.8rem}.form-panel{background:#fff;padding:clamp(1.2rem,3vw,2rem);border-radius:1rem;box-shadow:0 5px 25px #17202a12}.form-section-title{font-weight:750;border-bottom:1px solid #e3e6e8;padding-bottom:.5rem;margin-bottom:.25rem}.section-heading{margin-bottom:1.4rem}.demo-accounts{background:#f4f5f6;border-radius:.65rem;padding:1rem;font-size:.92rem;line-height:1.7}.status-select{min-width:145px}.table td{min-width:115px}.table td:last-child{min-width:200px}footer{font-size:.9rem}@media(max-width:575px){.hero{min-height:400px}.min-vh-50{min-height:360px}.hero h1{font-size:2.5rem}}
+
+.service-card{overflow:hidden;background:#fff}.service-photo{display:block;width:100%;height:185px;object-fit:cover}.hero{background-image:linear-gradient(90deg,rgba(12,16,21,.80),rgba(12,16,21,.20)),url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1800&q=85');background-position:center;background-size:cover}.navbar-brand{letter-spacing:.02em}.btn-warning{box-shadow:0 8px 20px #ffc10755}.service-card .card-body{padding:1.25rem}.service-card h3{color:#202e3c}
+:root{--brand-red:#087e75;--brand-dark:#102b35;--brand-gold:#f2b84b}.btn-danger{--bs-btn-bg:#087e75;--bs-btn-border-color:#087e75;--bs-btn-hover-bg:#06675f;--bs-btn-hover-border-color:#06675f;--bs-btn-active-bg:#05564f;--bs-btn-active-border-color:#05564f}.eyebrow{color:#087e75}
+.role-help{display:grid;grid-template-columns:1fr 1fr;gap:1rem;background:#f2f7f6;border:1px solid #dce9e7;border-radius:.75rem;padding:1rem;font-size:.92rem;line-height:1.55}.role-label{display:inline-block;color:#087e75;font-size:.72rem;font-weight:800;letter-spacing:.1em;margin-bottom:.35rem}@media(max-width:575px){.role-help{grid-template-columns:1fr}}
+.profile-card{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;background:#f2f7f6;border:1px solid #dce9e7;border-radius:.75rem;padding:1rem}.profile-card>div{display:flex;flex-direction:column;gap:.2rem;overflow-wrap:anywhere}.profile-label{color:#087e75;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}@media(max-width:575px){.profile-card{grid-template-columns:1fr}}
+
+/* Adaptación del estilo TeoAutomotriz para el CRUD AD02. */
+:root { --brand-red: #087e75; --brand-dark: #102b35; --brand-gold: #f2b84b; }
+body { margin-bottom: 0; background: #f7f9f8; color: #23313a; }
+.taller-navbar { background: var(--brand-dark); box-shadow: 0 4px 16px #0b172322; }
+.navbar-brand { letter-spacing: .02em; }
+.brand-icon { margin-right: .3rem; }
+.navbar .nav-link { color: #e4eeed; }
+.navbar .nav-link:hover { color: #fff; }
+.btn-brand { color: #fff; background: #087e75; border-color: #087e75; font-weight: 650; }
+.btn-brand:hover, .btn-brand:focus { color: #fff; background: #06675f; border-color: #06675f; }
+.btn-outline-brand { color: #087e75; border-color: #087e75; }
+.btn-outline-brand:hover { color: #fff; background: #087e75; }
+.taller-hero { min-height: 390px; background: linear-gradient(90deg,rgba(16,43,53,.97),rgba(16,43,53,.62)),url('../images/taller.svg') center/cover no-repeat; }
+.min-vh-50 { min-height: 340px; }
+.eyebrow-light { color: var(--brand-gold); }
+.section-heading { margin-bottom: 1.35rem; }
+.summary-card { display:flex; justify-content:space-between; align-items:center; background:#fff; border:1px solid #e5ecea; border-radius:.85rem; padding:1rem 1.15rem; box-shadow:0 5px 18px #17202a0b; }
+.summary-label { color:#66757a; font-size:.9rem; }
+.summary-card strong { color:#087e75; font-size:1.55rem; }
+.maintenance-panel { overflow:hidden; background:#fff; border:1px solid #e5ecea; border-radius:1rem; box-shadow:0 5px 22px #17202a0c; }
+.maintenance-table { min-width:900px; }
+.maintenance-table thead th { padding:1rem .85rem; background:#f2f7f6; color:#52636a; font-size:.77rem; letter-spacing:.06em; text-transform:uppercase; white-space:nowrap; }
+.maintenance-table tbody td { padding:.95rem .85rem; border-color:#edf1f0; }
+.plate-tag { display:inline-block; padding:.35rem .6rem; border:1px solid #dce9e7; border-radius:.45rem; background:#f2f7f6; color:#102b35; font-weight:750; letter-spacing:.04em; }
+.status-pill { display:inline-block; padding:.33rem .65rem; border-radius:99px; font-size:.8rem; font-weight:700; white-space:nowrap; }
+.status-pending { color:#795915; background:#fff4d7; }
+.status-progress { color:#075c55; background:#dff2ee; }
+.status-done { color:#22593c; background:#e4f3e8; }
+.notes-cell { max-width:190px; color:#657278; }
+.empty-state { display:flex; flex-direction:column; align-items:center; padding:2.5rem 1rem; text-align:center; }
+.empty-state img { width:min(240px,65vw); height:130px; object-fit:contain; margin-bottom:1rem; }
+.empty-state h3 { color:#102b35; font-size:1.2rem; font-weight:750; }
+.empty-state p { color:#6b787d; margin-bottom:1.2rem; }
+.services-strip { background:#eef5f3; }
+.service-chip { display:flex; align-items:center; gap:.75rem; height:100%; padding:.9rem; border:1px solid #dce9e7; border-radius:.8rem; background:#fff; font-size:.9rem; font-weight:650; }
+.service-chip img { width:40px; height:40px; object-fit:contain; }
+.form-banner { background:linear-gradient(90deg,rgba(16,43,53,.98),rgba(16,43,53,.8)),url('../images/diagnostico.svg') right center/auto 100% no-repeat,#102b35; }
+.back-link { color:#dce9e7; text-decoration:none; }
+.back-link:hover { color:#fff; text-decoration:underline; }
+.form-container { max-width:980px; }
+.form-panel { padding:clamp(1.2rem,3vw,2rem); border:1px solid #e3ece9; border-radius:1rem; background:#fff; box-shadow:0 8px 30px #17202a10; }
+.form-section-title { display:flex; align-items:center; gap:.8rem; margin-bottom:1rem; padding-bottom:.8rem; border-bottom:1px solid #e7eeec; }
+.form-section-title strong { display:block; color:#102b35; font-size:1.04rem; }
+.form-section-title small { display:block; margin-top:.15rem; color:#6a787c; }
+.section-number { display:grid; width:2.15rem; height:2.15rem; flex:0 0 2.15rem; place-items:center; border-radius:50%; background:#e1f2ef; color:#087e75; font-weight:800; }
+.form-label { color:#33464d; font-weight:650; }
+.required-mark { color:#b6483a; }
+.form-control:focus, .form-select:focus, .form-check-input:focus { border-color:#58aaa2; box-shadow:0 0 0 .2rem #087e7526; }
+.status-options { display:flex; flex-wrap:wrap; gap:.65rem; }
+.status-option { display:flex; align-items:center; gap:.45rem; padding:.55rem .8rem; border:1px solid #dce6e3; border-radius:.6rem; background:#fff; cursor:pointer; }
+.status-option:has(input:checked) { border-color:#087e75; background:#f0f8f6; color:#075c55; }
+.field-error, .validation-box { color:#b02a37; font-size:.88rem; }
+.validation-box:empty { display:none; }
+.validation-box ul { margin-bottom:0; padding:.8rem 1rem .8rem 2rem; border:1px solid #f0c7cb; border-radius:.6rem; background:#fff6f6; }
+.form-actions { display:flex; justify-content:flex-end; gap:.65rem; border-top:1px solid #e7eeec; padding-top:1.1rem; }
+.taller-footer { background:#102b35; color:#bdcfce; font-size:.9rem; }
+.taller-footer strong { color:#fff; }
+@media(max-width:575px) { .taller-hero { min-height:330px; }.min-vh-50{min-height:290px}.notes-cell{max-width:130px}.form-actions{flex-direction:column-reverse}.form-actions .btn{width:100%} }
+
+/* Fotos y composición que ya tenía el sitio TeoAutomotriz. */
+.taller-navbar { background:#212529; }
+.taller-hero { min-height:480px; background-image:linear-gradient(90deg,rgba(12,16,21,.84),rgba(12,16,21,.24)),url('https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=1800&q=85'); background-position:center; background-size:cover; }
+.taller-hero .min-vh-50 { min-height:440px; }
+.taller-hero .display-3 { max-width:780px; line-height:1.12; }
+.about-section { background:#fff; }
+.commitment-card { border:1px solid #eef0f2; }
+.services-strip { background:#f6f7f8; }
+.service-card { overflow:hidden; border:0; border-radius:1rem; background:#fff; box-shadow:0 5px 18px #17202a12; transition:transform .2s,box-shadow .2s; }
+.service-card:hover { transform:translateY(-4px); box-shadow:0 12px 25px #17202a20; }
+.service-card .card-body { padding:1.25rem; }
+.service-photo { display:block; width:100%; height:185px; margin-bottom:1rem; object-fit:cover; border-radius:.45rem; }
+.service-card h3 { color:#202e3c; }
+@media(max-width:575px) { .taller-hero { min-height:400px; }.taller-hero .min-vh-50{min-height:360px}.taller-hero .display-3{font-size:2.5rem} }

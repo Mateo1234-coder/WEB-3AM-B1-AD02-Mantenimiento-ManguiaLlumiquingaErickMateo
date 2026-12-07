@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] | TeoAutomotriz</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/teoautomotriz.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/AD02Mantenimientos.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="sticky-top">
+        <nav class="navbar navbar-expand-lg navbar-dark taller-navbar">
+            <div class="container">
+                <a class="navbar-brand fw-bold" asp-controller="Mantenimientos" asp-action="Index">
+                    <span class="brand-icon">🔧</span> TeoAutomotriz
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menú">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="menuPrincipal">
+                    <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+                        <li class="nav-item"><a class="nav-link" href="/#inicio">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/#nosotros">Nosotros</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/#servicios">Servicios</a></li>
+                        <li class="nav-item"><a class="nav-link" href="/#mantenimientos">Mantenimientos</a></li>
+                        <li class="nav-item ms-lg-2"><a class="btn btn-warning btn-sm fw-bold px-3" asp-controller="Mantenimientos" asp-action="Crear">Registrar solicitud</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+    <main role="main">
+        @RenderBody()
+    </main>
+    <footer class="taller-footer mt-5">
+        <div class="container py-4 d-flex flex-column flex-sm-row justify-content-between gap-2">
+            <span><strong>TeoAutomotriz</strong> · Cuidamos tu camino</span>
+            <span>Gestión de mantenimientos · 2026</span>
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

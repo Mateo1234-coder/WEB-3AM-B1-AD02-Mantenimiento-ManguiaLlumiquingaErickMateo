@@ -1,0 +1,62 @@
+@model AD02Mantenimientos.Models.Mantenimiento
+@{
+    var editando = Model.Id > 0;
+    ViewData["Title"] = editando ? "Editar mantenimiento" : "Nueva solicitud";
+}
+
+<section class="form-banner">
+    <div class="container py-4">
+        <a asp-action="Index" class="back-link">← Volver a mantenimientos</a>
+        <p class="eyebrow eyebrow-light mt-4 mb-2">Agenda tu visita</p>
+        <h1 class="h2 text-white fw-bold mb-1">@ViewData["Title"]</h1>
+        <p class="text-white-50 mb-0">Completa los datos del vehículo y del servicio solicitado.</p>
+    </div>
+</section>
+
+<section class="container form-container py-5">
+    <div class="form-panel">
+        <form asp-action="@(editando ? "Editar" : "Crear")" asp-route-id="@Model.Id" method="post">
+            <div asp-validation-summary="All" class="validation-box mb-4"></div>
+            <input asp-for="Id" type="hidden" />
+
+            <div class="form-section-title"><span class="section-number">1</span><div><strong>Datos del vehículo</strong><small>Selecciona la placa registrada en el taller.</small></div></div>
+            <div class="row g-3 mb-4">
+                <div class="col-md-6">
+                    <label asp-for="IdVehiculo" class="form-label">Vehículo (placa) <span class="required-mark">*</span></label>
+                    <select asp-for="IdVehiculo" asp-items="(SelectList)ViewBag.Vehiculos" class="form-select"><option value="0">Selecciona un vehículo</option></select>
+                    <span asp-validation-for="IdVehiculo" class="field-error"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="IdTipoMantenimiento" class="form-label">Tipo de mantenimiento <span class="required-mark">*</span></label>
+                    <select asp-for="IdTipoMantenimiento" asp-items="(SelectList)ViewBag.Tipos" class="form-select"><option value="0">Selecciona un servicio</option></select>
+                    <span asp-validation-for="IdTipoMantenimiento" class="field-error"></span>
+                </div>
+            </div>
+
+            <div class="form-section-title"><span class="section-number">2</span><div><strong>Fecha y estado</strong><small>Indica cuándo se atenderá y en qué etapa está.</small></div></div>
+            <div class="row g-3 mb-4">
+                <div class="col-sm-4"><label asp-for="Fecha" class="form-label">Fecha <span class="required-mark">*</span></label><input asp-for="Fecha" type="date" class="form-control"/><span asp-validation-for="Fecha" class="field-error"></span></div>
+                <div class="col-sm-4"><label asp-for="Hora" class="form-label">Hora <span class="required-mark">*</span></label><input asp-for="Hora" type="time" class="form-control"/><span asp-validation-for="Hora" class="field-error"></span></div>
+                <div class="col-sm-4"><label asp-for="Kilometraje" class="form-label">Kilometraje (km) <span class="required-mark">*</span></label><input asp-for="Kilometraje" type="number" min="0" class="form-control" placeholder="Ej. 52000"/><span asp-validation-for="Kilometraje" class="field-error"></span></div>
+                <div class="col-12">
+                    <span class="form-label d-block">Estado de la solicitud <span class="required-mark">*</span></span>
+                    <div class="status-options">
+                        @foreach (var estado in new[] { "Pendiente", "En proceso", "Finalizado" })
+                        {
+                            var estadoId = "estado-" + estado.Replace(" ", "-");
+                            <label class="status-option" for="@estadoId"><input class="form-check-input" type="radio" asp-for="Estado" value="@estado" id="@estadoId"/><span>@estado</span></label>
+                        }
+                    </div>
+                    <span asp-validation-for="Estado" class="field-error"></span>
+                </div>
+            </div>
+
+            <div class="form-section-title"><span class="section-number">3</span><div><strong>Observaciones</strong><small>Agrega detalles útiles para el equipo técnico.</small></div></div>
+            <div class="mb-4"><label asp-for="Observaciones" class="form-label">Notas del servicio</label><textarea asp-for="Observaciones" class="form-control" rows="4" maxlength="500" placeholder="Describe el problema o el trabajo solicitado"></textarea><div class="d-flex justify-content-between"><span asp-validation-for="Observaciones" class="field-error"></span><small class="text-muted">Máximo 500 caracteres</small></div></div>
+
+            <div class="form-actions"><a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a><button type="submit" class="btn btn-brand px-4">@(editando ? "Guardar cambios" : "Registrar solicitud")</button></div>
+        </form>
+    </div>
+</section>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
